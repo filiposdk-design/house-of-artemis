@@ -1,0 +1,678 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#16222E">
+  <title>House of Artemis · Garden Studios in Asprovalta</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%2316222E'/%3E%3Cpath d='M38 14a18 18 0 1 0 0 36a14 14 0 1 1 0-36z' fill='%23F3E9D2'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="assets/frames-desktop/frame_0001.webp" media="(min-width: 768px)" fetchpriority="high">
+  <link rel="preload" as="image" href="assets/frames-mobile/frame_0001.webp" media="(max-width: 767.98px)" fetchpriority="high">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <mask id="crescent" maskUnits="userSpaceOnUse" x="0" y="0" width="48" height="48">
+        <rect width="48" height="48" fill="#fff"/>
+        <circle cx="30" cy="20" r="10.5" fill="#000"/>
+      </mask>
+    </defs>
+  </svg>
+  <a class="skip-link" href="#main" data-i18n="a11y.skip">Skip to content</a>
+
+  <!-- ================= NAVIGATION ================= -->
+  <header class="nav" id="nav">
+    <div class="container nav__inner">
+      <a href="#top" class="brand" aria-label="House of Artemis">
+        <svg class="brand__mark" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+          <circle cx="24" cy="24" r="22.5" stroke="currentColor" stroke-opacity=".5"/>
+          <circle cx="24" cy="24" r="12.5" fill="currentColor" mask="url(#crescent)"/>
+        </svg>
+        <span class="brand__text">
+          <span class="brand__name">House of Artemis</span>
+          <span class="brand__tag" data-i18n="brand.tag">Garden Studios · Asprovalta</span>
+        </span>
+      </a>
+
+      <nav class="nav__links" aria-label="Main">
+        <a href="#studios" data-i18n="nav.studios">Studios</a>
+        <a href="#garden" data-i18n="nav.garden">Garden</a>
+        <a href="#location" data-i18n="nav.location">Location</a>
+      </nav>
+
+      <div class="nav__right">
+        <div class="lang" role="group" aria-label="Language">
+          <button type="button" data-lang="en" aria-pressed="true"><span>EN</span></button>
+          <button type="button" data-lang="el" aria-pressed="false"><span>ΕΛ</span></button>
+          <button type="button" data-lang="sr" aria-pressed="false"><span>SR</span></button>
+          <button type="button" data-lang="bg" aria-pressed="false"><span>BG</span></button>
+        </div>
+        <a href="#book" class="btn btn--primary btn--sm nav__cta"><span data-i18n="nav.cta">Check dates</span></a>
+        <button type="button" class="burger" id="menuOpen" aria-label="Open menu" aria-expanded="false" aria-controls="menu" data-i18n-attr="aria-label:a11y.menuOpen">
+          <i data-lucide="menu"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile menu -->
+  <div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menu" aria-hidden="true">
+    <div class="menu__top">
+      <span class="brand">
+        <span class="brand__text"><span class="brand__name">House of Artemis</span></span>
+      </span>
+      <button type="button" class="burger" id="menuClose" aria-label="Close menu" data-i18n-attr="aria-label:a11y.menuClose">
+        <i data-lucide="x"></i>
+      </button>
+    </div>
+    <nav class="menu__links" aria-label="Mobile">
+      <a href="#studios" data-i18n="nav.studios">Studios</a>
+      <a href="#garden" data-i18n="nav.garden">Garden</a>
+      <a href="#location" data-i18n="nav.location">Location</a>
+      <a href="#faq" data-i18n="nav.faq">Questions</a>
+    </nav>
+    <div class="menu__foot">
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-lang="en" aria-pressed="true"><span>EN</span></button>
+        <button type="button" data-lang="el" aria-pressed="false"><span>ΕΛ</span></button>
+        <button type="button" data-lang="sr" aria-pressed="false"><span>SR</span></button>
+        <button type="button" data-lang="bg" aria-pressed="false"><span>BG</span></button>
+      </div>
+      <a href="#book" class="btn btn--primary btn--block"><span data-i18n="hero.cta">Check my dates</span><i data-lucide="arrow-right" class="arrow"></i></a>
+    </div>
+  </div>
+
+  <main id="main">
+
+    <!-- ================= 1. HERO: scroll-scrubbed drone sequence ================= -->
+    <section class="seq" id="sequence-track" aria-labelledby="hero-title">
+      <div class="seq__sticky" id="top">
+        <canvas class="seq__canvas" id="seqCanvas" aria-hidden="true"></canvas>
+        <div class="seq__scrim" aria-hidden="true"></div>
+
+        <div class="seq__loader" id="seqLoader" aria-hidden="true">
+          <span class="seq__loader-bar"><i id="seqLoaderBar"></i></span>
+          <span id="seqLoaderPct">0%</span>
+        </div>
+
+        <!-- Stage 1 · 0.00 – 0.28 -->
+        <div class="seq__stage" data-stage="1" data-in="0" data-out="0.28">
+          <div class="container">
+            <div class="seq__inner">
+              <p class="eyebrow reveal" data-i18n="hero.eyebrow">Family-run garden studios · Asprovalta, Greece</p>
+              <h1 class="display hero__title reveal" id="hero-title" style="--d:80ms" data-i18n="hero.title">Sea by day.<br><em>Olive garden by night.</em></h1>
+              <p class="hero__sub reveal" style="--d:160ms" data-i18n="hero.sub"><span data-cfg="studioCount">4</span> hand-painted studios with kitchenettes and balconies, set in a garden of olive and fruit trees, <span data-cfg="beachWalk">8</span> minutes’ walk from the beach. Book direct with the family and pay less than on Booking.</p>
+              <div class="hero__actions reveal" style="--d:240ms">
+                <a href="#book" class="btn btn--primary"><span data-i18n="hero.cta">Check my dates</span><i data-lucide="arrow-right" class="arrow"></i></a>
+                <a href="tel:+306971725635" class="btn btn--ghost-light" data-cfg-href="tel"><i data-lucide="phone"></i><span><span data-i18n="hero.call">Call</span> <span data-cfg="phoneDisplay">697 172 5635</span></span></a>
+              </div>
+              <p class="hero__micro reveal" style="--d:300ms">
+                <span data-i18n="micro.free">Free to ask</span>
+                <span data-i18n="micro.noPrepay">No prepayment to get an answer</span>
+                <span data-i18n="micro.reply">Reply on Viber or WhatsApp within 2 hours</span>
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Stage 2 · 0.35 – 0.65 -->
+        <div class="seq__stage" data-stage="2" data-in="0.35" data-out="0.65">
+          <div class="container">
+            <div class="seq__card">
+              <p class="eyebrow" data-i18n="seq.s2eyebrow">Your evening, every evening</p>
+              <h2 class="h2" data-i18n="seq.s2title">Step onto your balcony. <em>The garden is right below.</em></h2>
+              <p data-i18n="seq.s2body">Every studio has its own balcony, kitchenette and private bathroom. The pergola, the wood-fired oven and the olive trees are shared by just <span data-cfg="studioCount">4</span> studios, so it never feels crowded.</p>
+              <ul class="seq__chips">
+                <li><i data-lucide="sun"></i><span data-i18n="am.balcony">Balcony</span></li>
+                <li><i data-lucide="cooking-pot"></i><span data-i18n="am.kitchen">Kitchenette</span></li>
+                <li><i data-lucide="flame"></i><span data-i18n="seq.oven">Wood-fired oven</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Stage 3 · 0.72 – 1.00 -->
+        <div class="seq__stage seq__stage--center" data-stage="3" data-in="0.72" data-out="1">
+          <div class="container">
+            <div class="seq__inner seq__lockup">
+              <p class="eyebrow" data-i18n="seq.s3eyebrow">Asprovalta · Strymonian Gulf</p>
+              <h2 class="h2" data-i18n="seq.s3title">The sea at the end of the olive groves. <em>Book it direct.</em></h2>
+              <p class="lead" data-i18n="seq.s3body">Send your dates on Viber or WhatsApp and get an answer from the family within 2 hours. No platform fees.</p>
+              <div class="hero__actions">
+                <a href="#book" class="btn btn--primary"><span data-i18n="hero.cta">Check my dates</span><i data-lucide="arrow-right" class="arrow"></i></a>
+                <a href="#studios" class="btn btn--ghost-light"><span data-i18n="garden.link">See the studios</span><i data-lucide="arrow-down"></i></a>
+              </div>
+              <ul class="hero__trust">
+                <li class="trust-item"><i data-lucide="badge-percent"></i><span data-i18n="trust.direct"><strong>Book direct.</strong> No platform fees.</span></li>
+                <li class="trust-item"><i data-lucide="car"></i><span data-i18n="trust.parking"><strong>Free parking</strong> inside the gate</span></li>
+                <li class="trust-item" data-cfg-show="rating" hidden><i data-lucide="star"></i><span><strong>★ <span data-cfg="rating"></span></strong> <span data-i18n="trust.rating">on Booking.com</span></span></li>
+                <li class="trust-item" data-cfg-hide="rating"><i data-lucide="trees"></i><span data-i18n="trust.garden"><strong>Private garden</strong> with wood-fired oven</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <p class="seq__cue" id="seqCue" aria-hidden="true"><i></i><span data-i18n="seq.cue">Scroll to explore</span></p>
+      </div>
+    </section>
+
+    <!-- ================= 2. CONTRAST ================= -->
+    <section class="section contrast" aria-labelledby="contrast-title">
+      <div class="container">
+        <div class="contrast__inner">
+          <p class="eyebrow reveal" data-i18n="contrast.eyebrow">Why guests come back</p>
+          <h2 class="h2 reveal" id="contrast-title" data-i18n="contrast.title">Most summer rentals give you a bed. Not a place to be.</h2>
+          <p class="lead reveal" data-i18n="contrast.lead">You know the type:</p>
+          <ul class="contrast__list reveal">
+            <li><i data-lucide="minus"></i><span data-i18n="contrast.l1">A studio on the main road.</span></li>
+            <li><i data-lucide="minus"></i><span data-i18n="contrast.l2">A balcony that looks into someone else’s balcony.</span></li>
+            <li><i data-lucide="minus"></i><span data-i18n="contrast.l3">A key in a lockbox and a host you never meet.</span></li>
+          </ul>
+          <p class="body reveal" data-i18n="contrast.body">You end up spending your holiday anywhere but “home.”</p>
+          <div class="contrast__turn reveal">
+            <p class="pull" data-i18n="contrast.turn">Here, the best part of the day starts when you come back.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="olive-divider" aria-hidden="true">
+      <svg viewBox="0 0 168 28" fill="none">
+        <path d="M0 14h62M106 14h62" stroke="currentColor" stroke-width="1"/>
+        <path d="M66 14c8 0 14-3 18-8M84 14c6 0 12 3 18 8" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/>
+        <path d="M72 11.6c2.6-3.4 6-4.4 9-3.4-1.8 3.2-5.4 4.4-9 3.4zM88 16.4c3.4-1.4 6.8-.8 9 1.4-3 1.8-6.6 1.4-9-1.4zM78 15.8c-3.2 1.2-6.2.6-8.2-1.4 3-1.4 6.2-1 8.2 1.4zM92 10.8c-1.8-3.4-1.2-6.6 1-8.6 1.6 3 1.2 6.4-1 8.6z" fill="currentColor"/>
+        <circle cx="84" cy="14" r="2.4" fill="currentColor"/>
+      </svg>
+    </div>
+
+    <!-- ================= 3. GARDEN ================= -->
+    <section class="section" id="garden" aria-labelledby="garden-title">
+      <div class="container">
+        <div class="garden__grid">
+          <div class="garden__media reveal">
+            <div class="frame frame--arch">
+              <video autoplay muted loop playsinline preload="metadata" poster="assets/img/garden-loop-poster.webp" aria-label="A walk through the garden of House of Artemis" data-i18n-attr="aria-label:alt.video">
+                <source src="assets/video/garden-loop.mp4" type="video/mp4">
+              </video>
+            </div>
+            <span class="garden__badge"><i></i><span data-i18n="garden.badge">Filmed in our garden</span></span>
+          </div>
+
+          <div class="garden__content">
+            <p class="eyebrow reveal" data-i18n="garden.eyebrow">The garden</p>
+            <h2 class="h2 reveal" id="garden-title" data-i18n="garden.title">The garden is the part guests talk about.</h2>
+            <p class="lead reveal" data-i18n="garden.lead">Behind the gate there’s a full garden that’s all yours: olive trees, fruit trees, stone paths and shade everywhere. It’s where you’ll spend the hours between the beach and bed.</p>
+
+            <ul class="points">
+              <li class="point reveal">
+                <span class="point__icon"><i data-lucide="sofa"></i></span>
+                <div>
+                  <h3 data-i18n="garden.p1t">A shaded pergola with outdoor sofas.</h3>
+                  <p data-i18n="garden.p1">The hottest hours of the afternoon become the easiest. Coffee, a book, a nap. Nobody needs the air conditioning.</p>
+                </div>
+              </li>
+              <li class="point reveal">
+                <span class="point__icon"><i data-lucide="flame"></i></span>
+                <div>
+                  <h3 data-i18n="garden.p2t">A stone wood-fired oven and grill.</h3>
+                  <p data-i18n="garden.p2">Buy fish at the harbour in the morning and grill it under the trees that evening. That’s dinner for the whole family for the price of the fish.</p>
+                </div>
+              </li>
+              <li class="point reveal">
+                <span class="point__icon"><i data-lucide="trees"></i></span>
+                <div>
+                  <h3 data-i18n="garden.p3t">Olive, lemon and fruit trees.</h3>
+                  <p data-i18n="garden.p3">The kids play on soft ground in the shade instead of on a hot pavement, and you can see them from your chair.</p>
+                </div>
+              </li>
+              <li class="point reveal">
+                <span class="point__icon"><i data-lucide="moon-star"></i></span>
+                <div>
+                  <h3 data-i18n="garden.p4t">Quiet after dark.</h3>
+                  <p data-i18n="garden.p4">We’re set back from the main road, so children fall asleep easily and you can stay outside until midnight.</p>
+                </div>
+              </li>
+            </ul>
+            <p class="reveal"><a href="#studios" class="link-arrow"><span data-i18n="garden.link">See the studios</span><i data-lucide="arrow-down"></i></a></p>
+          </div>
+        </div>
+
+        <div class="garden__strip">
+          <figure class="frame reveal"><img src="assets/img/pergola-day.webp" width="810" height="1080" loading="lazy" decoding="async" alt="Covered pergola with sofas and the stone wood-fired oven" data-i18n-attr="alt:alt.pergolaDay"></figure>
+          <figure class="frame reveal" style="--d:100ms"><img src="assets/img/garden-path.webp" width="810" height="1080" loading="lazy" decoding="async" alt="Stone path through the garden under olive trees" data-i18n-attr="alt:alt.path"></figure>
+          <figure class="frame reveal" style="--d:200ms"><img src="assets/img/terrace-dining.webp" width="1440" height="1080" loading="lazy" decoding="async" alt="Shaded terrace dining table looking out over the trees" data-i18n-attr="alt:alt.terrace"></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 4. STUDIOS ================= -->
+    <section class="section section--sand" id="studios" aria-labelledby="studios-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow reveal" data-i18n="studios.eyebrow">The studios</p>
+          <h2 class="h2 reveal" id="studios-title" data-i18n="studios.title">Four studios. Four colours. One to come home to.</h2>
+          <p class="lead reveal" data-i18n="studios.lead">Every studio was painted and decorated by hand, by us. None of them look alike. All of them have what you need for a real holiday.</p>
+        </div>
+
+        <ul class="amenities reveal" aria-label="Included in every studio" data-i18n-attr="aria-label:studios.included">
+          <li class="amenity"><i data-lucide="cooking-pot"></i><span data-i18n="am.kitchen">Kitchenette</span></li>
+          <li class="amenity"><i data-lucide="shower-head"></i><span data-i18n="am.bath">Private bathroom</span></li>
+          <li class="amenity"><i data-lucide="snowflake"></i><span data-i18n="am.ac">Air conditioning</span></li>
+          <li class="amenity"><i data-lucide="sun"></i><span data-i18n="am.balcony">Balcony</span></li>
+          <li class="amenity"><i data-lucide="wifi"></i><span data-i18n="am.wifi">Free Wi-Fi</span></li>
+          <li class="amenity"><i data-lucide="bed-double"></i><span data-i18n="am.linen">Bed linen &amp; towels</span></li>
+          <li class="amenity"><i data-lucide="car"></i><span data-i18n="am.parking">Free parking</span></li>
+        </ul>
+
+        <ul class="studios" id="studioList">
+          <!-- Sunflower -->
+          <li class="studio reveal" data-studio="sunflower">
+            <div class="frame studio__img">
+              <img src="assets/img/studio-sunflower-1.webp" width="1196" height="1600" loading="lazy" decoding="async" alt="The Sunflower Studio: orange walls and a sunflower painting above the bed" data-i18n-attr="alt:alt.sunflower">
+              <span class="studio__swatch" style="background:#E0893B" aria-hidden="true"></span>
+              <span class="studio__count"><i data-lucide="images"></i><span data-count></span></span>
+            </div>
+            <div class="studio__body">
+              <h3 class="h3" data-i18n="st.sun.name">The Sunflower Studio</h3>
+              <p class="studio__desc" data-i18n="st.sun.desc">Warm orange walls and a sunflower painting to wake up to.</p>
+              <ul class="specs">
+                <li class="spec"><i data-lucide="users"></i><span data-i18n="st.sun.sleeps">Sleeps 2</span></li>
+                <li class="spec"><i data-lucide="bed-double"></i><span data-i18n="st.sun.beds">1 double bed</span></li>
+                <li class="spec"><i data-lucide="eye"></i><span data-i18n="st.sun.view">Garden view</span></li>
+              </ul>
+            </div>
+            <div class="studio__foot">
+              <span class="studio__price" data-cfg-show="priceFrom" hidden><span data-i18n="price.from">from</span> <b>€<span data-cfg="priceFrom"></span></b> <span data-i18n="price.night">/ night</span></span>
+              <button type="button" class="studio__btn" data-gallery="sunflower"><span data-i18n="studios.photos">See photos</span><i data-lucide="arrow-up-right"></i></button>
+            </div>
+          </li>
+
+          <!-- Aegean Blue -->
+          <li class="studio reveal" style="--d:80ms" data-studio="blue">
+            <div class="frame studio__img">
+              <img src="assets/img/studio-blue-1.webp" width="810" height="1080" loading="lazy" decoding="async" alt="The Aegean Blue Studio: deep blue walls and a painted island scene" data-i18n-attr="alt:alt.blue">
+              <span class="studio__swatch" style="background:#1F3F9A" aria-hidden="true"></span>
+              <span class="studio__count"><i data-lucide="images"></i><span data-count></span></span>
+            </div>
+            <div class="studio__body">
+              <h3 class="h3" data-i18n="st.blue.name">The Aegean Blue Studio</h3>
+              <p class="studio__desc" data-i18n="st.blue.desc">Deep blue walls and a hand-painted island scene. The coolest room in August.</p>
+              <ul class="specs">
+                <li class="spec"><i data-lucide="users"></i><span data-i18n="st.blue.sleeps">Sleeps 2</span></li>
+                <li class="spec"><i data-lucide="bed-double"></i><span data-i18n="st.blue.beds">1 double bed</span></li>
+                <li class="spec"><i data-lucide="eye"></i><span data-i18n="st.blue.view">Garden view</span></li>
+              </ul>
+            </div>
+            <div class="studio__foot">
+              <span class="studio__price" data-cfg-show="priceFrom" hidden><span data-i18n="price.from">from</span> <b>€<span data-cfg="priceFrom"></span></b> <span data-i18n="price.night">/ night</span></span>
+              <button type="button" class="studio__btn" data-gallery="blue"><span data-i18n="studios.photos">See photos</span><i data-lucide="arrow-up-right"></i></button>
+            </div>
+          </li>
+
+          <!-- Honey -->
+          <li class="studio reveal" style="--d:160ms" data-studio="honey">
+            <div class="frame studio__img">
+              <img src="assets/img/studio-honey-1.webp" width="810" height="1080" loading="lazy" decoding="async" alt="The Honey Studio: soft yellow walls, a double bed and a single bed" data-i18n-attr="alt:alt.honey">
+              <span class="studio__swatch" style="background:#E8C873" aria-hidden="true"></span>
+              <span class="studio__count"><i data-lucide="images"></i><span data-count></span></span>
+            </div>
+            <div class="studio__body">
+              <h3 class="h3" data-i18n="st.honey.name">The Honey Studio</h3>
+              <p class="studio__desc" data-i18n="st.honey.desc">Soft yellow walls, bright and calm. Room for a small family.</p>
+              <ul class="specs">
+                <li class="spec"><i data-lucide="users"></i><span data-i18n="st.honey.sleeps">Sleeps 3</span></li>
+                <li class="spec"><i data-lucide="bed-double"></i><span data-i18n="st.honey.beds">1 double + 1 single bed</span></li>
+                <li class="spec"><i data-lucide="mountain"></i><span data-i18n="st.honey.view">Mountain view</span></li>
+              </ul>
+            </div>
+            <div class="studio__foot">
+              <span class="studio__price" data-cfg-show="priceFrom" hidden><span data-i18n="price.from">from</span> <b>€<span data-cfg="priceFrom"></span></b> <span data-i18n="price.night">/ night</span></span>
+              <button type="button" class="studio__btn" data-gallery="honey"><span data-i18n="studios.photos">See photos</span><i data-lucide="arrow-up-right"></i></button>
+            </div>
+          </li>
+
+          <!-- Terracotta -->
+          <li class="studio reveal" style="--d:240ms" data-studio="terracotta">
+            <div class="frame studio__img">
+              <img src="assets/img/studio-terracotta-1.webp" width="810" height="1080" loading="lazy" decoding="async" alt="The Terracotta Studio: sitting corner with orange curtains and a garden window" data-i18n-attr="alt:alt.terracotta">
+              <span class="studio__swatch" style="background:#B5532E" aria-hidden="true"></span>
+              <span class="studio__count"><i data-lucide="images"></i><span data-count></span></span>
+            </div>
+            <div class="studio__body">
+              <h3 class="h3" data-i18n="st.terra.name">The Terracotta Studio</h3>
+              <p class="studio__desc" data-i18n="st.terra.desc">The largest, with a sitting corner and a balcony dining table.</p>
+              <ul class="specs">
+                <li class="spec"><i data-lucide="users"></i><span data-i18n="st.terra.sleeps">Sleeps 4</span></li>
+                <li class="spec"><i data-lucide="bed-double"></i><span data-i18n="st.terra.beds">1 double + 2 single beds</span></li>
+                <li class="spec"><i data-lucide="mountain"></i><span data-i18n="st.terra.view">Mountain &amp; sea view</span></li>
+              </ul>
+            </div>
+            <div class="studio__foot">
+              <span class="studio__price" data-cfg-show="priceFrom" hidden><span data-i18n="price.from">from</span> <b>€<span data-cfg="priceFrom"></span></b> <span data-i18n="price.night">/ night</span></span>
+              <button type="button" class="studio__btn" data-gallery="terracotta"><span data-i18n="studios.photos">See photos</span><i data-lucide="arrow-up-right"></i></button>
+            </div>
+          </li>
+        </ul>
+        <p class="studios-hint" aria-hidden="true"><i data-lucide="move-horizontal"></i><span data-i18n="studios.swipe">Swipe to see all four</span></p>
+      </div>
+    </section>
+
+    <!-- ================= 5. MOON ================= -->
+    <section class="section section--night moon" id="moon" aria-labelledby="moon-title">
+      <svg class="moon__stars" aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 1200 800">
+        <g fill="#F3E9D2">
+          <circle cx="80" cy="90" r="1"/><circle cx="210" cy="40" r=".8"/><circle cx="340" cy="140" r="1.2"/><circle cx="520" cy="60" r=".7"/>
+          <circle cx="660" cy="120" r="1"/><circle cx="790" cy="30" r=".9"/><circle cx="930" cy="100" r="1.1"/><circle cx="1110" cy="60" r=".8"/>
+          <circle cx="140" cy="260" r=".7"/><circle cx="460" cy="230" r=".9"/><circle cx="1010" cy="240" r=".7"/><circle cx="1160" cy="330" r="1"/>
+          <circle cx="40" cy="420" r=".8"/><circle cx="600" cy="380" r=".6"/><circle cx="860" cy="300" r=".8"/><circle cx="300" cy="520" r=".7"/>
+        </g>
+      </svg>
+      <div class="container">
+        <div class="moon__grid">
+          <div class="moon__content">
+            <p class="eyebrow reveal" data-i18n="moon.eyebrow">Why “House of Artemis”</p>
+            <h2 class="h2 reveal" id="moon-title" data-i18n="moon.title">Named after the goddess of the moon. <em>You’ll see why.</em></h2>
+            <p class="lead reveal" data-i18n="moon.p1">In Greek myth, Artemis ruled two things: the moon and the wild green places.</p>
+            <p class="lead reveal" data-i18n="moon.p2">This house has both. On summer nights the moon rises over the gulf, the garden lights come on, and nobody is in a hurry to go inside.</p>
+          </div>
+          <figure class="moon__media reveal">
+            <div class="moon__halo" aria-hidden="true"></div>
+            <div class="frame frame--arch">
+              <img src="assets/img/moon-cypress.webp" width="1350" height="1800" loading="lazy" decoding="async" alt="Full moon behind the cypress trees in the garden" data-i18n-attr="alt:alt.moon">
+            </div>
+            <figcaption class="moon__caption"><i data-lucide="camera"></i><span data-i18n="moon.caption">Taken from our garden. No filter.</span></figcaption>
+          </figure>
+        </div>
+
+        <div class="moon__duo">
+          <figure class="frame reveal"><img src="assets/img/night-balconies.webp" width="768" height="1080" loading="lazy" decoding="async" alt="The house at night with its balconies lit" data-i18n-attr="alt:alt.nightHouse"></figure>
+          <figure class="frame reveal" style="--d:100ms"><img src="assets/img/pergola-night.webp" width="1440" height="1080" loading="lazy" decoding="async" alt="The garden pergola lit up at night" data-i18n-attr="alt:alt.pergolaNight"></figure>
+          <figure class="frame reveal" style="--d:200ms"><img src="assets/img/night-garden-moon.webp" width="810" height="1080" loading="lazy" decoding="async" alt="Olive trees in the garden under the moon" data-i18n-attr="alt:alt.nightGarden"></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 6. HOSTS ================= -->
+    <section class="section" id="hosts" aria-labelledby="hosts-title">
+      <div class="container">
+        <div class="hosts__grid">
+          <div>
+            <div class="section-head" style="margin-bottom:var(--s-7)">
+              <p class="eyebrow reveal" data-i18n="hosts.eyebrow">Your hosts</p>
+              <h2 class="h2 reveal" id="hosts-title" data-i18n="hosts.title">You’re booking with us, not a platform.</h2>
+            </div>
+            <article class="letter reveal">
+              <span class="letter__olive" aria-hidden="true">
+                <svg viewBox="0 0 120 40" fill="none">
+                  <path d="M10 30c22-2 44-10 62-24" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+                  <path d="M26 26c1-5 5-8 10-8-1 5-5 8-10 8zM40 22c3-4 8-5 12-3-3 4-8 5-12 3zM34 30c4-1 8 1 10 4-4 1-8-1-10-4zM52 17c1-5 5-8 10-8-1 5-5 8-10 8zM50 24c4-2 8-1 11 2-4 2-8 1-11-2zM64 10c3-4 8-5 12-3-3 4-8 5-12 3z" fill="currentColor"/>
+                </svg>
+              </span>
+              <div class="letter__text">
+                <p data-i18n="hosts.l1">We built this house, planted this garden and painted every room ourselves.</p>
+                <p data-i18n="hosts.l2">When you stay here, you’ll have our phone number, our tips for the best tavernas and the quietest beaches, and a cold drink waiting when you arrive.</p>
+                <p data-i18n="hosts.l3">We’d love to have you.</p>
+              </div>
+              <div class="letter__sign">
+                <b data-cfg="hostNames" data-i18n="hosts.sign">The House of Artemis family</b>
+                <span>House of Artemis · Asprovalta</span>
+              </div>
+              <p class="letter__langs"><i data-lucide="languages"></i><span data-i18n="hosts.langs">We speak Greek and English.</span></p>
+            </article>
+          </div>
+          <figure class="hosts__media reveal" style="--d:120ms">
+            <div class="frame"><img src="assets/img/veranda.webp" width="1440" height="1080" loading="lazy" decoding="async" alt="Hand-painted green dresser on the veranda, decorated by the family" data-i18n-attr="alt:alt.veranda"></div>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 7. REVIEWS (shown once real reviews are added) ================= -->
+    <section class="section section--cream" id="reviews" aria-labelledby="reviews-title" hidden>
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow reveal" data-i18n="reviews.eyebrow">Guest reviews</p>
+          <h2 class="h2 reveal" id="reviews-title" data-i18n="reviews.title">What guests say after they go home.</h2>
+        </div>
+        <div class="reviews__score reveal" data-cfg-show="rating" hidden>
+          <b data-cfg="rating"></b>
+          <span><span data-i18n="reviews.outOf">out of 10 from</span> <span data-cfg="reviewCount"></span> <span data-i18n="reviews.on">reviews on Booking.com</span></span>
+        </div>
+        <div class="reviews__grid" id="reviewList"></div>
+      </div>
+    </section>
+
+    <!-- ================= 8. LOCATION ================= -->
+    <section class="section section--sand" id="location" aria-labelledby="location-title">
+      <div class="container">
+        <div class="location__grid">
+          <div>
+            <div class="section-head" style="margin-bottom:0">
+              <p class="eyebrow reveal" data-i18n="loc.eyebrow">Location</p>
+              <h2 class="h2 reveal" id="location-title" data-i18n="loc.title">Close to the beach. Far enough from the noise.</h2>
+              <p class="lead reveal" data-i18n="loc.lead">Asprovalta has more than 3 km of sandy beach, a harbour full of fish tavernas and everything a family needs. You’re near all of it, without hearing any of it at night.</p>
+            </div>
+
+            <ol class="route">
+              <li class="stop stop--home reveal"><span class="stop__dot"><i data-lucide="house"></i></span><span class="stop__name">House of Artemis</span><span class="stop__time"></span></li>
+              <li class="stop reveal"><span class="stop__dot"><i data-lucide="waves"></i></span><span class="stop__name" data-i18n="loc.beach">Asprovalta beach</span><span class="stop__time"><span data-cfg="beachWalk">8</span><small data-i18n="loc.minWalk">min walk</small></span></li>
+              <li class="stop reveal"><span class="stop__dot"><i data-lucide="shopping-basket"></i></span><span class="stop__name" data-i18n="loc.market">Supermarket</span><span class="stop__time">3<small data-i18n="loc.minDrive">min drive</small></span></li>
+              <li class="stop reveal"><span class="stop__dot"><i data-lucide="utensils"></i></span><span class="stop__name" data-i18n="loc.tavernas">Harbour tavernas</span><span class="stop__time">5<small data-i18n="loc.minDrive">min drive</small></span></li>
+              <li class="stop reveal"><span class="stop__dot"><i data-lucide="sailboat"></i></span><span class="stop__name" data-i18n="loc.stavros">Stavros &amp; Nea Vrasna</span><span class="stop__time">10<small data-i18n="loc.min">min</small></span></li>
+              <li class="stop reveal"><span class="stop__dot"><i data-lucide="landmark"></i></span><span class="stop__name" data-i18n="loc.amphipolis">Lion of Amphipolis</span><span class="stop__time">20<small data-i18n="loc.min">min</small></span></li>
+              <li class="stop reveal"><span class="stop__dot"><i data-lucide="building-2"></i></span><span class="stop__name" data-i18n="loc.thess">Thessaloniki</span><span class="stop__time">1<small data-i18n="loc.hour">hour</small></span></li>
+              <li class="stop reveal"><span class="stop__dot"><i data-lucide="plane"></i></span><span class="stop__name" data-i18n="loc.airport">Thessaloniki Airport</span><span class="stop__time">1:10<small data-i18n="loc.hours">h</small></span></li>
+              <li class="stop reveal"><span class="stop__dot"><i data-lucide="anchor"></i></span><span class="stop__name" data-i18n="loc.kavala">Kavala</span><span class="stop__time">1<small data-i18n="loc.hour">hour</small></span></li>
+            </ol>
+
+            <p class="reveal" style="margin-top:var(--s-6)">
+              <a class="btn btn--ghost" id="directions" href="https://www.google.com/maps/search/?api=1&amp;query=Asprovalta%2C%20Greece" target="_blank" rel="noopener"><i data-lucide="navigation"></i><span data-i18n="loc.directions">Get directions</span><i data-lucide="arrow-up-right" class="arrow"></i></a>
+            </p>
+          </div>
+          <div class="location__media reveal">
+            <figure class="frame"><img src="assets/img/balcony-columns.webp" width="1440" height="1080" loading="lazy" decoding="async" alt="Balcony table looking out over olive groves to the mountains" data-i18n-attr="alt:alt.balcony"></figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 9. BOOK DIRECT ================= -->
+    <section class="section" id="book" aria-labelledby="book-title">
+      <div class="container">
+        <div class="book__grid">
+          <div>
+            <div class="section-head" style="margin-bottom:0">
+              <p class="eyebrow reveal" data-i18n="book.eyebrow">Book direct</p>
+              <h2 class="h2 reveal" id="book-title" data-i18n="book.title">Book direct. Pay less. <em>Talk to the owner.</em></h2>
+            </div>
+            <ul class="value-list">
+              <li class="reveal"><i data-lucide="badge-percent"></i><p data-i18n="book.v1"><b>Lower price than Booking or Airbnb.</b> No platform commission, so you keep the difference.</p></li>
+              <li class="reveal"><i data-lucide="calendar-check"></i><p data-i18n="book.v2"><b>Free cancellation</b> up to 14 days before arrival.</p></li>
+              <li class="reveal"><i data-lucide="clock"></i><p data-i18n="book.v3"><b>Flexible check-in.</b> Arriving late after a long drive? Just tell us.</p></li>
+              <li class="reveal"><i data-lucide="message-circle-heart"></i><p data-i18n="book.v4"><b>Answers from the owner,</b> not a call centre. Within 2 hours, 09:00–22:00.</p></li>
+              <li class="reveal"><i data-lucide="map"></i><p data-i18n="book.v5"><b>Our local tips.</b> Beaches, tavernas and day trips, sent before you arrive.</p></li>
+            </ul>
+
+            <div class="steps reveal">
+              <p class="steps__title" data-i18n="book.stepsTitle">What happens next</p>
+              <div class="step"><span class="step__n">1</span><p><b data-i18n="book.s1t">Send your dates.</b> <span data-i18n="book.s1">It takes 30 seconds.</span></p></div>
+              <div class="step"><span class="step__n">2</span><p><b data-i18n="book.s2t">We confirm price and availability.</b> <span data-i18n="book.s2">Within 2 hours.</span></p></div>
+              <div class="step"><span class="step__n">3</span><p><b data-i18n="book.s3t">Arrive and park inside the gate.</b> <span data-i18n="book.s3">We hand you the keys.</span></p></div>
+            </div>
+          </div>
+
+          <form class="form-card reveal" id="bookForm" novalidate>
+            <div class="form-card__title">
+              <h3 class="h3" data-i18n="form.title">Check your dates</h3>
+              <span class="form-card__price" data-cfg-show="priceFrom" hidden><span data-i18n="price.from">from</span> <b>€<span data-cfg="priceFrom"></span></b><br><span data-i18n="price.night">/ night</span></span>
+            </div>
+
+            <div class="form-grid">
+              <div class="field">
+                <label for="arrival" data-i18n="form.arrival">Arrival</label>
+                <input class="input" type="date" id="arrival" name="arrival" required>
+              </div>
+              <div class="field">
+                <label for="departure" data-i18n="form.departure">Departure</label>
+                <input class="input" type="date" id="departure" name="departure" required>
+              </div>
+              <div class="field">
+                <label id="adultsLabel" data-i18n="form.adults">Adults</label>
+                <div class="stepper" role="group" aria-labelledby="adultsLabel">
+                  <button type="button" data-step="adults" data-dir="-1" aria-label="Fewer adults" data-i18n-attr="aria-label:a11y.less"><i data-lucide="minus"></i></button>
+                  <output id="adults" aria-live="polite">2</output>
+                  <button type="button" data-step="adults" data-dir="1" aria-label="More adults" data-i18n-attr="aria-label:a11y.more"><i data-lucide="plus"></i></button>
+                </div>
+              </div>
+              <div class="field">
+                <label id="kidsLabel" data-i18n="form.children">Children</label>
+                <div class="stepper" role="group" aria-labelledby="kidsLabel">
+                  <button type="button" data-step="children" data-dir="-1" aria-label="Fewer children" data-i18n-attr="aria-label:a11y.less"><i data-lucide="minus"></i></button>
+                  <output id="children" aria-live="polite">0</output>
+                  <button type="button" data-step="children" data-dir="1" aria-label="More children" data-i18n-attr="aria-label:a11y.more"><i data-lucide="plus"></i></button>
+                </div>
+              </div>
+              <fieldset class="field field--full">
+                <legend data-i18n="form.via">Send via</legend>
+                <div class="channels">
+                  <label class="channel channel--viber">
+                    <input type="radio" name="channel" value="viber" checked>
+                    <span><i><i data-lucide="phone"></i></i>Viber</span>
+                  </label>
+                  <label class="channel channel--whatsapp">
+                    <input type="radio" name="channel" value="whatsapp">
+                    <span><i><i data-lucide="message-circle"></i></i>WhatsApp</span>
+                  </label>
+                </div>
+              </fieldset>
+            </div>
+
+            <p class="form-summary" id="formSummary" aria-live="polite"></p>
+            <p class="form-error" id="formError" role="alert"></p>
+
+            <button type="submit" class="btn btn--primary btn--block" id="formSubmit">
+              <span id="submitLabel">Send my dates on Viber</span><i data-lucide="arrow-right" class="arrow"></i>
+            </button>
+            <p class="form-micro" data-i18n="form.micro"><b>Nothing to pay to ask.</b> Your app opens with the message ready. You just press send.</p>
+            <p class="form-alt"><span data-i18n="form.alt">Prefer to talk?</span> <a href="tel:+306971725635" data-cfg-href="tel"><span data-i18n="form.callUs">Call us</span> <span data-cfg="phoneDisplay">697 172 5635</span></a></p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 10. FAQ ================= -->
+    <section class="section section--cream" id="faq" aria-labelledby="faq-title">
+      <div class="container">
+        <div class="faq__wrap">
+          <div class="section-head section-head--center">
+            <p class="eyebrow reveal" data-i18n="faq.eyebrow">Before you book</p>
+            <h2 class="h2 reveal" id="faq-title" data-i18n="faq.title">Questions guests ask before booking</h2>
+          </div>
+          <div class="faq reveal">
+            <details><summary><span data-i18n="faq.q1">How far is the beach, really?</span><span class="faq__icon" aria-hidden="true"><i data-lucide="plus"></i></span></summary><div class="faq__answer"><p data-i18n="faq.a1">About <span data-cfg="beachWalk">8</span> minutes on foot, or 2 minutes by car. Free parking is waiting for you at both ends.</p></div></details>
+            <details><summary><span data-i18n="faq.q2">Is it suitable for children?</span><span class="faq__icon" aria-hidden="true"><i data-lucide="plus"></i></span></summary><div class="faq__answer"><p data-i18n="faq.a2">Yes, very. The garden is fenced and gated, the ground is soft and shaded, and there’s no traffic inside. Families are most of our guests.</p></div></details>
+            <details><summary><span data-i18n="faq.q3">Can I really cook?</span><span class="faq__icon" aria-hidden="true"><i data-lucide="plus"></i></span></summary><div class="faq__answer"><p data-i18n="faq.a3">Every studio has a kitchenette with a hob, fridge, kettle and cookware. In the garden you have the wood-fired oven and grill.</p></div></details>
+            <details><summary><span data-i18n="faq.q4">Is there air conditioning and Wi-Fi?</span><span class="faq__icon" aria-hidden="true"><i data-lucide="plus"></i></span></summary><div class="faq__answer"><p data-i18n="faq.a4">Yes, both, in every studio and free.</p></div></details>
+            <details><summary><span data-i18n="faq.q5">Where do I park?</span><span class="faq__icon" aria-hidden="true"><i data-lucide="plus"></i></span></summary><div class="faq__answer"><p data-i18n="faq.a5">Inside our gate, free, a few steps from your door.</p></div></details>
+            <details><summary><span data-i18n="faq.q6">Why should I book direct instead of on Booking?</span><span class="faq__icon" aria-hidden="true"><i data-lucide="plus"></i></span></summary><div class="faq__answer"><p data-i18n="faq.a6">You pay less, because there’s no platform commission, and you deal directly with us from the first message.</p></div></details>
+            <details><summary><span data-i18n="faq.q7">Do I need to pay a deposit?</span><span class="faq__icon" aria-hidden="true"><i data-lucide="plus"></i></span></summary><div class="faq__answer"><p data-i18n="faq.a7">Yes, a small deposit holds your dates. We tell you the exact amount and how to pay in our first reply, before you commit to anything. Free cancellation up to 14 days before arrival.</p></div></details>
+            <details><summary><span data-i18n="faq.q8">What time is check-in and check-out?</span><span class="faq__icon" aria-hidden="true"><i data-lucide="plus"></i></span></summary><div class="faq__answer"><p data-i18n="faq.a8">Check-in from 14:00, check-out by 11:00. Arriving late at night after a long drive is no problem. Tell us and we’ll wait for you.</p></div></details>
+            <details><summary><span data-i18n="faq.q9">Are pets allowed?</span><span class="faq__icon" aria-hidden="true"><i data-lucide="plus"></i></span></summary><div class="faq__answer"><p data-i18n="faq.a9">Please ask us before you book. Tell us about your pet in your message and we’ll answer honestly.</p></div></details>
+            <details><summary><span data-i18n="faq.q10">What languages do you speak?</span><span class="faq__icon" aria-hidden="true"><i data-lucide="plus"></i></span></summary><div class="faq__answer"><p data-i18n="faq.a10">Greek and English. Write to us in your own language. We’ll understand.</p></div></details>
+          </div>
+          <div class="faq__more reveal">
+            <p data-i18n="faq.more">Another question? Ask us directly.</p>
+            <a href="#book" class="btn btn--primary"><span data-i18n="hero.cta">Check my dates</span><i data-lucide="arrow-right" class="arrow"></i></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 11. FINAL CTA ================= -->
+    <section class="final" aria-labelledby="final-title">
+      <div class="final__bg" aria-hidden="true"><img src="assets/img/balcony-mountains.webp" width="1440" height="1080" loading="lazy" decoding="async" alt=""></div>
+      <div class="container">
+        <div class="final__inner">
+          <h2 class="h2 reveal" id="final-title" data-i18n="final.title">Your balcony under the olive trees is waiting.</h2>
+          <p class="reveal" data-i18n="final.body">July and August fill first. Send your dates now and get an answer today.</p>
+          <a href="#book" class="btn btn--primary reveal"><span data-i18n="hero.cta">Check my dates</span><i data-lucide="arrow-right" class="arrow"></i></a>
+          <p class="final__micro reveal"><span data-i18n="micro.free">Free to ask</span> · <span data-i18n="micro.reply2">Reply within 2 hours</span></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= 12. FOOTER ================= -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div>
+          <a href="#top" class="brand" aria-label="House of Artemis">
+            <svg class="brand__mark" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+              <circle cx="24" cy="24" r="22.5" stroke="currentColor" stroke-opacity=".5"/>
+              <circle cx="24" cy="24" r="12.5" fill="currentColor" mask="url(#crescent)"/>
+            </svg>
+            <span class="brand__text">
+              <span class="brand__name">House of Artemis</span>
+              <span class="brand__tag" data-i18n="brand.tag">Garden Studios · Asprovalta</span>
+            </span>
+          </a>
+          <p class="footer__about" data-i18n="footer.about">Family-run garden studios in Asprovalta, between Thessaloniki and Kavala.</p>
+        </div>
+        <div>
+          <h3 data-i18n="footer.contact">Contact</h3>
+          <ul>
+            <li><a href="tel:+306971725635" data-cfg-href="tel"><i data-lucide="phone"></i><span data-cfg="phoneDisplay">697 172 5635</span></a></li>
+            <li><a href="viber://chat?number=%2B306971725635" data-cfg-href="viber"><i data-lucide="message-square"></i>Viber</a></li>
+            <li><a href="https://wa.me/306971725635" data-cfg-href="whatsapp" target="_blank" rel="noopener"><i data-lucide="message-circle"></i>WhatsApp</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 data-i18n="footer.find">Find us</h3>
+          <ul>
+            <li><span><i data-lucide="map-pin"></i><span data-i18n="footer.address">Asprovalta, Thessaloniki, Greece</span></span></li>
+            <li><a href="https://www.tiktok.com/@kyriakiantsou" data-cfg-href="tiktok" target="_blank" rel="noopener"><i data-lucide="music-2"></i>TikTok</a></li>
+            <li data-cfg-show="instagram" hidden><a href="#" data-cfg-href="instagram" target="_blank" rel="noopener"><i data-lucide="instagram"></i>Instagram</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <span>© <span id="year">2026</span> House of Artemis</span>
+        <span data-cfg-show="licence" hidden><span data-i18n="footer.licence">MHTE licence</span>: <span data-cfg="licence"></span></span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile action bar -->
+  <nav class="actionbar" id="actionbar" aria-label="Quick contact">
+    <a class="ab-viber" href="viber://chat?number=%2B306971725635" data-cfg-href="viber"><i><i data-lucide="phone"></i></i>Viber</a>
+    <a class="ab-whatsapp" href="https://wa.me/306971725635" data-cfg-href="whatsapp" target="_blank" rel="noopener"><i><i data-lucide="message-circle"></i></i>WhatsApp</a>
+    <a class="ab-call" href="tel:+306971725635" data-cfg-href="tel"><i data-lucide="phone-call"></i><span data-i18n="bar.call">Call</span></a>
+  </nav>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lbTitle" aria-hidden="true">
+    <div class="lightbox__top">
+      <p class="lightbox__title"><span id="lbTitle"></span><span class="lightbox__count" id="lbCount"></span></p>
+      <button type="button" class="lb-btn" id="lbClose" aria-label="Close gallery" data-i18n-attr="aria-label:a11y.close"><i data-lucide="x"></i></button>
+    </div>
+    <div class="lightbox__stage" id="lbStage">
+      <img id="lbImg" src="" alt="">
+      <button type="button" class="lb-btn lightbox__nav lightbox__nav--prev" id="lbPrev" aria-label="Previous photo" data-i18n-attr="aria-label:a11y.prev"><i data-lucide="chevron-left"></i></button>
+      <button type="button" class="lb-btn lightbox__nav lightbox__nav--next" id="lbNext" aria-label="Next photo" data-i18n-attr="aria-label:a11y.next"><i data-lucide="chevron-right"></i></button>
+    </div>
+    <div class="lightbox__bottom"><div class="lightbox__thumbs" id="lbThumbs"></div></div>
+  </div>
+
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/i18n.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/sequence.js"></script>
+</body>
+</html>
