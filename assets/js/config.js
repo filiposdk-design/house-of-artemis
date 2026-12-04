@@ -9,7 +9,7 @@ window.HOA_CONFIG = {
   phoneDisplay: '697 172 5635',    // how the number is shown on the page
 
   // Property facts (please confirm)
-  studioCount: 4,
+  studioCount: 6,
   beachWalk: 8,                    // minutes on foot to the beach
 
   // Shown only when filled in

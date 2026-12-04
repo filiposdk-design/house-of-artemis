@@ -106,7 +106,7 @@
             <div class="seq__inner">
               <p class="eyebrow reveal" data-i18n="hero.eyebrow">Family-run garden studios · Asprovalta, Greece</p>
               <h1 class="display hero__title reveal" id="hero-title" style="--d:80ms" data-i18n="hero.title">Sea by day.<br><em>Olive garden by night.</em></h1>
-              <p class="hero__sub reveal" style="--d:160ms" data-i18n="hero.sub"><span data-cfg="studioCount">4</span> hand-painted studios with kitchenettes and balconies, set in a garden of olive and fruit trees, <span data-cfg="beachWalk">8</span> minutes’ walk from the beach. Book direct with the family and pay less than on Booking.</p>
+              <p class="hero__sub reveal" style="--d:160ms" data-i18n="hero.sub"><span data-cfg="studioCount">6</span> hand-painted studios with kitchenettes and balconies, set in a garden of olive and fruit trees, <span data-cfg="beachWalk">8</span> minutes’ walk from the beach. Book direct with the family and pay less than on Booking.</p>
               <div class="hero__actions reveal" style="--d:240ms">
                 <a href="#book" class="btn btn--primary"><span data-i18n="hero.cta">Check my dates</span><i data-lucide="arrow-right" class="arrow"></i></a>
                 <a href="tel:+306971725635" class="btn btn--ghost-light" data-cfg-href="tel"><i data-lucide="phone"></i><span><span data-i18n="hero.call">Call</span> <span data-cfg="phoneDisplay">697 172 5635</span></span></a>
@@ -126,7 +126,7 @@
             <div class="seq__card">
               <p class="eyebrow" data-i18n="seq.s2eyebrow">Your evening, every evening</p>
               <h2 class="h2" data-i18n="seq.s2title">Step onto your balcony. <em>The garden is right below.</em></h2>
-              <p data-i18n="seq.s2body">Every studio has its own balcony, kitchenette and private bathroom. The pergola, the wood-fired oven and the olive trees are shared by just <span data-cfg="studioCount">4</span> studios, so it never feels crowded.</p>
+              <p data-i18n="seq.s2body">Every studio has its own balcony, kitchenette and private bathroom. The pergola, the wood-fired oven and the olive trees are shared by just <span data-cfg="studioCount">6</span> studios, so it never feels crowded.</p>
               <ul class="seq__chips">
                 <li><i data-lucide="sun"></i><span data-i18n="am.balcony">Balcony</span></li>
                 <li><i data-lucide="cooking-pot"></i><span data-i18n="am.kitchen">Kitchenette</span></li>
@@ -255,8 +255,8 @@
       <div class="container">
         <div class="section-head">
           <p class="eyebrow reveal" data-i18n="studios.eyebrow">The studios</p>
-          <h2 class="h2 reveal" id="studios-title" data-i18n="studios.title">Four studios. Four colours. One to come home to.</h2>
-          <p class="lead reveal" data-i18n="studios.lead">Every studio was painted and decorated by hand, by us. None of them look alike. All of them have what you need for a real holiday.</p>
+          <h2 class="h2 reveal" id="studios-title" data-i18n="studios.title">Six studios, named after the Muses.</h2>
+          <p class="lead reveal" data-i18n="studios.lead">Three floors, two studios on each. They sleep 5 to 8, so the whole family or group of friends can stay together.</p>
         </div>
 
         <ul class="amenities reveal" aria-label="Included in every studio" data-i18n-attr="aria-label:studios.included">
@@ -269,96 +269,139 @@
           <li class="amenity"><i data-lucide="car"></i><span data-i18n="am.parking">Free parking</span></li>
         </ul>
 
-        <ul class="studios" id="studioList">
-          <!-- Sunflower -->
-          <li class="studio reveal" data-studio="sunflower">
-            <div class="frame studio__img">
-              <img src="assets/img/studio-sunflower-1.webp" width="1196" height="1600" loading="lazy" decoding="async" alt="The Sunflower Studio: orange walls and a sunflower painting above the bed" data-i18n-attr="alt:alt.sunflower">
-              <span class="studio__swatch" style="background:#E0893B" aria-hidden="true"></span>
-              <span class="studio__count"><i data-lucide="images"></i><span data-count></span></span>
-            </div>
-            <div class="studio__body">
-              <h3 class="h3" data-i18n="st.sun.name">The Sunflower Studio</h3>
-              <p class="studio__desc" data-i18n="st.sun.desc">Warm orange walls and a sunflower painting to wake up to.</p>
-              <ul class="specs">
-                <li class="spec"><i data-lucide="users"></i><span data-i18n="st.sun.sleeps">Sleeps 2</span></li>
-                <li class="spec"><i data-lucide="bed-double"></i><span data-i18n="st.sun.beds">1 double bed</span></li>
-                <li class="spec"><i data-lucide="eye"></i><span data-i18n="st.sun.view">Garden view</span></li>
-              </ul>
-            </div>
-            <div class="studio__foot">
-              <span class="studio__price" data-cfg-show="priceFrom" hidden><span data-i18n="price.from">from</span> <b>€<span data-cfg="priceFrom"></span></b> <span data-i18n="price.night">/ night</span></span>
-              <button type="button" class="studio__btn" data-gallery="sunflower"><span data-i18n="studios.photos">See photos</span><i data-lucide="arrow-up-right"></i></button>
-            </div>
-          </li>
+        <div class="floors">
+          <section class="floor reveal" aria-labelledby="floor-2">
+            <header class="floor__head">
+              <span class="floor__glyph" aria-hidden="true"><i class="on"></i><i></i><i></i></span>
+              <h3 class="floor__name" id="floor-2" data-i18n="floor.2">Second floor</h3>
+              <p class="floor__note" data-i18n="floor.2note">Top floor, closest to the night sky.</p>
+            </header>
+            <ul class="studios">
+              <li class="studio" data-studio="urania">
+                <span class="studio__mark" aria-hidden="true"><i data-lucide="star"></i></span>
+                <div class="studio__body">
+                  <h4 class="h3" data-i18n="st.urania.name">Urania</h4>
+                  <p class="studio__desc" data-i18n="st.urania.desc">Named after the Muse of the stars.</p>
+                  <ul class="specs">
+                    <li class="spec"><i data-lucide="users"></i><span data-i18n="st.cap8">Up to 8 guests</span></li>
+                    <li class="spec"><i data-lucide="layers"></i><span data-i18n="floor.2">Second floor</span></li>
+                  </ul>
+                </div>
+                <div class="studio__foot">
+                  <span class="studio__price" data-cfg-show="priceFrom" hidden><span data-i18n="price.from">from</span> <b>€<span data-cfg="priceFrom"></span></b> <span data-i18n="price.night">/ night</span></span>
+                  <a href="#book" class="studio__btn" data-pick="urania"><span data-i18n="studios.ask">Ask for this one</span><i data-lucide="arrow-down-right"></i></a>
+                </div>
+              </li>
+              <li class="studio" data-studio="calliope" style="--d:80ms">
+                <span class="studio__mark" aria-hidden="true"><i data-lucide="feather"></i></span>
+                <div class="studio__body">
+                  <h4 class="h3" data-i18n="st.calliope.name">Calliope</h4>
+                  <p class="studio__desc" data-i18n="st.calliope.desc">Named after the Muse of poetry and the beautiful voice.</p>
+                  <ul class="specs">
+                    <li class="spec"><i data-lucide="users"></i><span data-i18n="st.cap6">Up to 6 guests</span></li>
+                    <li class="spec"><i data-lucide="layers"></i><span data-i18n="floor.2">Second floor</span></li>
+                  </ul>
+                </div>
+                <div class="studio__foot">
+                  <span class="studio__price" data-cfg-show="priceFrom" hidden><span data-i18n="price.from">from</span> <b>€<span data-cfg="priceFrom"></span></b> <span data-i18n="price.night">/ night</span></span>
+                  <a href="#book" class="studio__btn" data-pick="calliope"><span data-i18n="studios.ask">Ask for this one</span><i data-lucide="arrow-down-right"></i></a>
+                </div>
+              </li>
+            </ul>
+          </section>
+          <section class="floor reveal" aria-labelledby="floor-1">
+            <header class="floor__head">
+              <span class="floor__glyph" aria-hidden="true"><i></i><i class="on"></i><i></i></span>
+              <h3 class="floor__name" id="floor-1" data-i18n="floor.1">First floor</h3>
+              <p class="floor__note" data-i18n="floor.1note">One floor above the garden.</p>
+            </header>
+            <ul class="studios">
+              <li class="studio" data-studio="euterpe">
+                <span class="studio__mark" aria-hidden="true"><i data-lucide="music"></i></span>
+                <div class="studio__body">
+                  <h4 class="h3" data-i18n="st.euterpe.name">Euterpe</h4>
+                  <p class="studio__desc" data-i18n="st.euterpe.desc">Named after the Muse of music.</p>
+                  <ul class="specs">
+                    <li class="spec"><i data-lucide="users"></i><span data-i18n="st.cap5">Up to 5 guests</span></li>
+                    <li class="spec"><i data-lucide="layers"></i><span data-i18n="floor.1">First floor</span></li>
+                  </ul>
+                </div>
+                <div class="studio__foot">
+                  <span class="studio__price" data-cfg-show="priceFrom" hidden><span data-i18n="price.from">from</span> <b>€<span data-cfg="priceFrom"></span></b> <span data-i18n="price.night">/ night</span></span>
+                  <a href="#book" class="studio__btn" data-pick="euterpe"><span data-i18n="studios.ask">Ask for this one</span><i data-lucide="arrow-down-right"></i></a>
+                </div>
+              </li>
+              <li class="studio" data-studio="erato" style="--d:80ms">
+                <span class="studio__mark" aria-hidden="true"><i data-lucide="heart"></i></span>
+                <div class="studio__body">
+                  <h4 class="h3" data-i18n="st.erato.name">Erato</h4>
+                  <p class="studio__desc" data-i18n="st.erato.desc">Named after the Muse of love poems.</p>
+                  <ul class="specs">
+                    <li class="spec"><i data-lucide="users"></i><span data-i18n="st.cap5">Up to 5 guests</span></li>
+                    <li class="spec"><i data-lucide="layers"></i><span data-i18n="floor.1">First floor</span></li>
+                  </ul>
+                </div>
+                <div class="studio__foot">
+                  <span class="studio__price" data-cfg-show="priceFrom" hidden><span data-i18n="price.from">from</span> <b>€<span data-cfg="priceFrom"></span></b> <span data-i18n="price.night">/ night</span></span>
+                  <a href="#book" class="studio__btn" data-pick="erato"><span data-i18n="studios.ask">Ask for this one</span><i data-lucide="arrow-down-right"></i></a>
+                </div>
+              </li>
+            </ul>
+          </section>
+          <section class="floor reveal" aria-labelledby="floor-0">
+            <header class="floor__head">
+              <span class="floor__glyph" aria-hidden="true"><i></i><i></i><i class="on"></i></span>
+              <h3 class="floor__name" id="floor-0" data-i18n="floor.0">Garden level</h3>
+              <p class="floor__note" data-i18n="floor.0note">Fewest stairs, closest to the garden.</p>
+            </header>
+            <ul class="studios">
+              <li class="studio" data-studio="thalia">
+                <span class="studio__mark" aria-hidden="true"><i data-lucide="drama"></i></span>
+                <div class="studio__body">
+                  <h4 class="h3" data-i18n="st.thalia.name">Thalia</h4>
+                  <p class="studio__desc" data-i18n="st.thalia.desc">Named after the Muse of laughter and good times.</p>
+                  <ul class="specs">
+                    <li class="spec"><i data-lucide="users"></i><span data-i18n="st.cap8">Up to 8 guests</span></li>
+                    <li class="spec"><i data-lucide="layers"></i><span data-i18n="floor.0">Garden level</span></li>
+                  </ul>
+                </div>
+                <div class="studio__foot">
+                  <span class="studio__price" data-cfg-show="priceFrom" hidden><span data-i18n="price.from">from</span> <b>€<span data-cfg="priceFrom"></span></b> <span data-i18n="price.night">/ night</span></span>
+                  <a href="#book" class="studio__btn" data-pick="thalia"><span data-i18n="studios.ask">Ask for this one</span><i data-lucide="arrow-down-right"></i></a>
+                </div>
+              </li>
+              <li class="studio" data-studio="clio" style="--d:80ms">
+                <span class="studio__mark" aria-hidden="true"><i data-lucide="scroll-text"></i></span>
+                <div class="studio__body">
+                  <h4 class="h3" data-i18n="st.clio.name">Clio</h4>
+                  <p class="studio__desc" data-i18n="st.clio.desc">Named after the Muse who keeps the stories.</p>
+                  <ul class="specs">
+                    <li class="spec"><i data-lucide="users"></i><span data-i18n="st.cap5">Up to 5 guests</span></li>
+                    <li class="spec"><i data-lucide="layers"></i><span data-i18n="floor.0">Garden level</span></li>
+                  </ul>
+                </div>
+                <div class="studio__foot">
+                  <span class="studio__price" data-cfg-show="priceFrom" hidden><span data-i18n="price.from">from</span> <b>€<span data-cfg="priceFrom"></span></b> <span data-i18n="price.night">/ night</span></span>
+                  <a href="#book" class="studio__btn" data-pick="clio"><span data-i18n="studios.ask">Ask for this one</span><i data-lucide="arrow-down-right"></i></a>
+                </div>
+              </li>
+            </ul>
+          </section>
+        </div>
 
-          <!-- Aegean Blue -->
-          <li class="studio reveal" style="--d:80ms" data-studio="blue">
-            <div class="frame studio__img">
-              <img src="assets/img/studio-blue-1.webp" width="810" height="1080" loading="lazy" decoding="async" alt="The Aegean Blue Studio: deep blue walls and a painted island scene" data-i18n-attr="alt:alt.blue">
-              <span class="studio__swatch" style="background:#1F3F9A" aria-hidden="true"></span>
-              <span class="studio__count"><i data-lucide="images"></i><span data-count></span></span>
-            </div>
-            <div class="studio__body">
-              <h3 class="h3" data-i18n="st.blue.name">The Aegean Blue Studio</h3>
-              <p class="studio__desc" data-i18n="st.blue.desc">Deep blue walls and a hand-painted island scene. The coolest room in August.</p>
-              <ul class="specs">
-                <li class="spec"><i data-lucide="users"></i><span data-i18n="st.blue.sleeps">Sleeps 2</span></li>
-                <li class="spec"><i data-lucide="bed-double"></i><span data-i18n="st.blue.beds">1 double bed</span></li>
-                <li class="spec"><i data-lucide="eye"></i><span data-i18n="st.blue.view">Garden view</span></li>
-              </ul>
-            </div>
-            <div class="studio__foot">
-              <span class="studio__price" data-cfg-show="priceFrom" hidden><span data-i18n="price.from">from</span> <b>€<span data-cfg="priceFrom"></span></b> <span data-i18n="price.night">/ night</span></span>
-              <button type="button" class="studio__btn" data-gallery="blue"><span data-i18n="studios.photos">See photos</span><i data-lucide="arrow-up-right"></i></button>
-            </div>
-          </li>
-
-          <!-- Honey -->
-          <li class="studio reveal" style="--d:160ms" data-studio="honey">
-            <div class="frame studio__img">
-              <img src="assets/img/studio-honey-1.webp" width="810" height="1080" loading="lazy" decoding="async" alt="The Honey Studio: soft yellow walls, a double bed and a single bed" data-i18n-attr="alt:alt.honey">
-              <span class="studio__swatch" style="background:#E8C873" aria-hidden="true"></span>
-              <span class="studio__count"><i data-lucide="images"></i><span data-count></span></span>
-            </div>
-            <div class="studio__body">
-              <h3 class="h3" data-i18n="st.honey.name">The Honey Studio</h3>
-              <p class="studio__desc" data-i18n="st.honey.desc">Soft yellow walls, bright and calm. Room for a small family.</p>
-              <ul class="specs">
-                <li class="spec"><i data-lucide="users"></i><span data-i18n="st.honey.sleeps">Sleeps 3</span></li>
-                <li class="spec"><i data-lucide="bed-double"></i><span data-i18n="st.honey.beds">1 double + 1 single bed</span></li>
-                <li class="spec"><i data-lucide="mountain"></i><span data-i18n="st.honey.view">Mountain view</span></li>
-              </ul>
-            </div>
-            <div class="studio__foot">
-              <span class="studio__price" data-cfg-show="priceFrom" hidden><span data-i18n="price.from">from</span> <b>€<span data-cfg="priceFrom"></span></b> <span data-i18n="price.night">/ night</span></span>
-              <button type="button" class="studio__btn" data-gallery="honey"><span data-i18n="studios.photos">See photos</span><i data-lucide="arrow-up-right"></i></button>
-            </div>
-          </li>
-
-          <!-- Terracotta -->
-          <li class="studio reveal" style="--d:240ms" data-studio="terracotta">
-            <div class="frame studio__img">
-              <img src="assets/img/studio-terracotta-1.webp" width="810" height="1080" loading="lazy" decoding="async" alt="The Terracotta Studio: sitting corner with orange curtains and a garden window" data-i18n-attr="alt:alt.terracotta">
-              <span class="studio__swatch" style="background:#B5532E" aria-hidden="true"></span>
-              <span class="studio__count"><i data-lucide="images"></i><span data-count></span></span>
-            </div>
-            <div class="studio__body">
-              <h3 class="h3" data-i18n="st.terra.name">The Terracotta Studio</h3>
-              <p class="studio__desc" data-i18n="st.terra.desc">The largest, with a sitting corner and a balcony dining table.</p>
-              <ul class="specs">
-                <li class="spec"><i data-lucide="users"></i><span data-i18n="st.terra.sleeps">Sleeps 4</span></li>
-                <li class="spec"><i data-lucide="bed-double"></i><span data-i18n="st.terra.beds">1 double + 2 single beds</span></li>
-                <li class="spec"><i data-lucide="mountain"></i><span data-i18n="st.terra.view">Mountain &amp; sea view</span></li>
-              </ul>
-            </div>
-            <div class="studio__foot">
-              <span class="studio__price" data-cfg-show="priceFrom" hidden><span data-i18n="price.from">from</span> <b>€<span data-cfg="priceFrom"></span></b> <span data-i18n="price.night">/ night</span></span>
-              <button type="button" class="studio__btn" data-gallery="terracotta"><span data-i18n="studios.photos">See photos</span><i data-lucide="arrow-up-right"></i></button>
-            </div>
-          </li>
-        </ul>
-        <p class="studios-hint" aria-hidden="true"><i data-lucide="move-horizontal"></i><span data-i18n="studios.swipe">Swipe to see all four</span></p>
+        <div class="inside reveal">
+          <div class="inside__text">
+            <h3 class="h3" data-gallery-title="inside" data-i18n="inside.title">Every studio has its own colours.</h3>
+            <p class="studio__desc" data-i18n="inside.body">We painted and decorated each one by hand, so no two look alike. Here is a look inside.</p>
+            <button type="button" class="studio__btn" data-gallery="inside"><span data-i18n="studios.photos">See photos</span><span class="inside__count" data-count="inside"></span><i data-lucide="arrow-up-right"></i></button>
+          </div>
+          <div class="inside__strip">
+            <button type="button" class="frame inside__thumb" data-gallery="inside" data-index="0"><img src="assets/img/studio-sunflower-1.webp" width="1196" height="1600" loading="lazy" decoding="async" alt="Orange walls and a sunflower painting above the bed" data-i18n-attr="alt:alt.in1"></button>
+            <button type="button" class="frame inside__thumb" data-gallery="inside" data-index="2"><img src="assets/img/studio-blue-1.webp" width="810" height="1080" loading="lazy" decoding="async" alt="Deep blue walls and a painted island scene" data-i18n-attr="alt:alt.in2"></button>
+            <button type="button" class="frame inside__thumb" data-gallery="inside" data-index="3"><img src="assets/img/studio-honey-1.webp" width="810" height="1080" loading="lazy" decoding="async" alt="Soft yellow walls, a double bed and a single bed" data-i18n-attr="alt:alt.in3"></button>
+            <button type="button" class="frame inside__thumb" data-gallery="inside" data-index="5"><img src="assets/img/studio-terracotta-1.webp" width="810" height="1080" loading="lazy" decoding="async" alt="Sitting corner with orange curtains and a garden window" data-i18n-attr="alt:alt.in4"></button>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -536,6 +579,18 @@
                   <output id="children" aria-live="polite">0</output>
                   <button type="button" data-step="children" data-dir="1" aria-label="More children" data-i18n-attr="aria-label:a11y.more"><i data-lucide="plus"></i></button>
                 </div>
+              </div>
+              <div class="field field--full">
+                <label for="studioPick" data-i18n="form.studio">Studio (optional)</label>
+                <select class="input" id="studioPick" name="studio">
+                  <option value="" data-i18n="form.any">Any that fits us</option>
+                  <option value="urania" data-i18n="opt.urania">Urania · up to 8</option>
+                  <option value="calliope" data-i18n="opt.calliope">Calliope · up to 6</option>
+                  <option value="euterpe" data-i18n="opt.euterpe">Euterpe · up to 5</option>
+                  <option value="erato" data-i18n="opt.erato">Erato · up to 5</option>
+                  <option value="thalia" data-i18n="opt.thalia">Thalia · up to 8</option>
+                  <option value="clio" data-i18n="opt.clio">Clio · up to 5</option>
+                </select>
               </div>
               <fieldset class="field field--full">
                 <legend data-i18n="form.via">Send via</legend>

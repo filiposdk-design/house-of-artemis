@@ -234,10 +234,11 @@
   /* ---------------- Studio galleries ---------------- */
   var IMG = 'assets/img/';
   var GALLERIES = {
-    sunflower: ['studio-sunflower-1.webp', 'studio-sunflower-2.webp', 'bathroom.webp', 'balcony-mountains.webp'],
-    blue: ['studio-blue-1.webp', 'bathroom.webp', 'terrace-dining.webp', 'garden-path.webp'],
-    honey: ['studio-honey-1.webp', 'studio-honey-2.webp', 'bathroom.webp', 'balcony-columns.webp'],
-    terracotta: ['studio-terracotta-1.webp', 'studio-terracotta-2.webp', 'balcony-mountains.webp', 'bathroom.webp']
+    inside: [
+      'studio-sunflower-1.webp', 'studio-sunflower-2.webp', 'studio-blue-1.webp',
+      'studio-honey-1.webp', 'studio-honey-2.webp', 'studio-terracotta-1.webp',
+      'studio-terracotta-2.webp', 'bathroom.webp', 'balcony-mountains.webp', 'balcony-columns.webp'
+    ]
   };
 
   var lb = $('#lightbox');
@@ -248,8 +249,8 @@
   var lbState = { key: null, index: 0, trigger: null };
 
   function studioName(key) {
-    var card = $('.studio[data-studio="' + key + '"] .h3');
-    return card ? card.textContent : '';
+    var title = $('[data-gallery-title="' + key + '"]');
+    return title ? title.textContent : '';
   }
 
   function updateLightboxTitle() {
@@ -270,9 +271,10 @@
     var pre = new Image(); pre.src = nextSrc;
   }
 
-  function openLightbox(key, trigger) {
+  function openLightbox(key, trigger, start) {
     if (!GALLERIES[key]) return;
-    lbState = { key: key, index: 0, trigger: trigger || null };
+    var first = Math.min(Math.max(parseInt(start, 10) || 0, 0), GALLERIES[key].length - 1);
+    lbState = { key: key, index: first, trigger: trigger || null };
     lbThumbs.innerHTML = '';
     GALLERIES[key].forEach(function (file, n) {
       var b = document.createElement('button');
@@ -305,18 +307,14 @@
   }
 
   function initGalleries() {
-    $$('.studio').forEach(function (card) {
-      var key = card.getAttribute('data-studio');
-      var count = $('[data-count]', card);
-      if (count && GALLERIES[key]) count.textContent = GALLERIES[key].length;
-      var img = $('.studio__img', card);
-      if (img) {
-        img.style.cursor = 'zoom-in';
-        img.addEventListener('click', function () { openLightbox(key, $('[data-gallery]', card)); });
-      }
+    $$('[data-count]').forEach(function (el) {
+      var list = GALLERIES[el.getAttribute('data-count')];
+      if (list) el.textContent = list.length;
     });
     $$('[data-gallery]').forEach(function (btn) {
-      btn.addEventListener('click', function () { openLightbox(btn.getAttribute('data-gallery'), btn); });
+      btn.addEventListener('click', function () {
+        openLightbox(btn.getAttribute('data-gallery'), btn, btn.getAttribute('data-index'));
+      });
     });
     $('#lbClose').addEventListener('click', closeLightbox);
     $('#lbPrev').addEventListener('click', function () { step(-1); });
@@ -355,6 +353,32 @@
     var first = focusables[0], last = focusables[focusables.length - 1];
     if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
     else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  }
+
+  /* ---------------- Studio picker ---------------- */
+  var studioPick = $('#studioPick');
+
+  function markPicked() {
+    var key = studioPick ? studioPick.value : '';
+    $$('.studio').forEach(function (card) {
+      card.classList.toggle('is-picked', !!key && card.getAttribute('data-studio') === key);
+    });
+  }
+
+  function pickedStudioLine() {
+    if (!studioPick || !studioPick.value) return '';
+    var name = $('.studio[data-studio="' + studioPick.value + '"] .h3');
+    return '\n' + fmt(ui('studioLine'), { s: name ? name.textContent : studioPick.value });
+  }
+
+  if (studioPick) {
+    studioPick.addEventListener('change', markPicked);
+    $$('[data-pick]').forEach(function (link) {
+      link.addEventListener('click', function () {
+        studioPick.value = link.getAttribute('data-pick');
+        markPicked();
+      });
+    });
   }
 
   /* ---------------- Booking form ---------------- */
@@ -477,7 +501,8 @@
         n: n,
         nights: nightWord(n),
         a: counts.adults,
-        c: counts.children
+        c: counts.children,
+        s: pickedStudioLine()
       });
       var encoded = encodeURIComponent(text);
 
