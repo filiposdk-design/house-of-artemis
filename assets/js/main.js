@@ -397,8 +397,61 @@
     });
   }
 
+  /* ---------------- Watch more: our own copies of the social videos (load only on tap) ---------------- */
+  var reelModal = $('#reelModal');
+  var reelFrame = $('#reelFrame');
+  var reelTrigger = null;
+
+  function openReel(btn) {
+    var src = btn.getAttribute('data-reel');
+    var img = $('img', btn);
+    reelTrigger = btn;
+    var music = $('#gardenMusic');
+    if (music && !music.paused) $('#gardenSound').click();
+    var video = document.createElement('video');
+    video.src = src;
+    if (img) { video.poster = img.currentSrc || img.src; video.setAttribute('aria-label', img.alt); }
+    video.controls = true;
+    video.playsInline = true;
+    video.setAttribute('playsinline', '');
+    video.preload = 'auto';
+    reelFrame.innerHTML = '';
+    reelFrame.appendChild(video);
+    var p = video.play();
+    if (p && p.catch) p.catch(function () {});
+    reelModal.classList.add('is-open');
+    reelModal.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('is-locked');
+    window.setTimeout(function () { $('#reelClose').focus(); }, 60);
+  }
+
+  function closeReel() {
+    reelModal.classList.remove('is-open');
+    reelModal.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('is-locked');
+    var playing = $('video', reelFrame);
+    if (playing) { playing.pause(); playing.removeAttribute('src'); playing.load(); }
+    reelFrame.innerHTML = '';
+    if (reelTrigger) reelTrigger.focus();
+    reelTrigger = null;
+  }
+
+  function initReels() {
+    if (!reelModal) return;
+    $$('[data-reel]').forEach(function (btn) {
+      btn.addEventListener('click', function () { openReel(btn); });
+    });
+    $('#reelClose').addEventListener('click', closeReel);
+    reelModal.addEventListener('click', function (e) { if (e.target === reelModal) closeReel(); });
+  }
+
   /* ---------------- Keyboard ---------------- */
   document.addEventListener('keydown', function (e) {
+    if (reelModal && reelModal.classList.contains('is-open')) {
+      if (e.key === 'Escape') closeReel();
+      if (e.key === 'Tab') trapFocus(e, reelModal);
+      return;
+    }
     if (lb.classList.contains('is-open')) {
       if (e.key === 'Escape') closeLightbox();
       if (e.key === 'ArrowRight') step(1);
@@ -413,7 +466,7 @@
   });
 
   function trapFocus(e, container) {
-    var focusables = $$('a[href], button:not([disabled]), input, [tabindex]:not([tabindex="-1"])', container)
+    var focusables = $$('a[href], button:not([disabled]), input, video, [tabindex]:not([tabindex="-1"])', container)
       .filter(function (el) { return el.offsetParent !== null; });
     if (!focusables.length) return;
     var first = focusables[0], last = focusables[focusables.length - 1];
@@ -622,6 +675,7 @@
     initReveal();
     initVideo();
     initMusic();
+    initReels();
     onScroll();
   }
 

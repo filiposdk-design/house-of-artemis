@@ -5,7 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#16222E">
   <title>House of Artemis · Garden Studios in Asprovalta</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%2316222E'/%3E%3Cpath d='M38 14a18 18 0 1 0 0 36a14 14 0 1 1 0-36z' fill='%23F3E9D2'/%3E%3C/svg%3E">
+  <link rel="icon" type="image/png" href="assets/brand/favicon-64.png">
+  <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -15,24 +16,13 @@
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-    <defs>
-      <mask id="crescent" maskUnits="userSpaceOnUse" x="0" y="0" width="48" height="48">
-        <rect width="48" height="48" fill="#fff"/>
-        <circle cx="30" cy="20" r="10.5" fill="#000"/>
-      </mask>
-    </defs>
-  </svg>
   <a class="skip-link" href="#main" data-i18n="a11y.skip">Skip to content</a>
 
   <!-- ================= NAVIGATION ================= -->
   <header class="nav" id="nav">
     <div class="container nav__inner">
       <a href="#top" class="brand" aria-label="House of Artemis">
-        <svg class="brand__mark" viewBox="0 0 48 48" fill="none" aria-hidden="true">
-          <circle cx="24" cy="24" r="22.5" stroke="currentColor" stroke-opacity=".5"/>
-          <circle cx="24" cy="24" r="12.5" fill="currentColor" mask="url(#crescent)"/>
-        </svg>
+        <img class="brand__mark" src="assets/brand/logo-192.png" width="192" height="192" alt="" decoding="async">
         <span class="brand__text">
           <span class="brand__name">House of Artemis</span>
           <span class="brand__tag" data-i18n="brand.tag">Garden Studios · Asprovalta</span>
@@ -482,6 +472,70 @@
       </div>
     </section>
 
+    <!-- ================= 6b. WATCH MORE (videos load only when tapped) ================= -->
+    <section class="section section--night watch" id="watch" aria-labelledby="watch-title">
+      <div class="container">
+        <div class="watch__head">
+          <div class="section-head" style="margin-bottom:0">
+            <p class="eyebrow reveal" data-i18n="watch.eyebrow">Watch more</p>
+            <h2 class="h2 reveal" id="watch-title" data-i18n="watch.title">Little moments from the house.</h2>
+            <p class="lead reveal" data-i18n="watch.lead">We post short videos of the garden, the studios and our evenings. Tap one to watch it here.</p>
+          </div>
+          <div class="watch__follow reveal">
+            <a class="btn btn--ghost-light" href="#" data-cfg-href="instagram" data-cfg-show="instagram" target="_blank" rel="noopener"><i data-lucide="instagram"></i><span data-i18n="watch.ig">Instagram</span></a>
+            <a class="btn btn--ghost-light" href="https://www.tiktok.com/@kyriakiantsou" data-cfg-href="tiktok" target="_blank" rel="noopener"><i data-lucide="music-2"></i><span data-i18n="watch.tt">TikTok</span></a>
+          </div>
+        </div>
+        <ul class="reels">
+          <li class="reel reveal">
+            <button type="button" class="reel__btn" data-reel="assets/video/social/ig-DaW0Fz8jwGh.mp4">
+              <img src="assets/img/social/ig-DaW0Fz8jwGh.webp" width="480" height="600" loading="lazy" decoding="async" alt="The house at night under a full moon" data-i18n-attr="alt:alt.w1">
+              <span class="reel__shade" aria-hidden="true"></span>
+              <span class="reel__platform"><i data-lucide="instagram"></i>Instagram</span>
+              <span class="reel__play" aria-hidden="true"><i data-lucide="play"></i></span>
+              <span class="sr-only" data-i18n="watch.play">Play video</span>
+            </button>
+          </li>
+          <li class="reel reveal" style="--d:70ms">
+            <button type="button" class="reel__btn" data-reel="assets/video/social/tt-7425115031890660630.mp4">
+              <img src="assets/img/social/tt-7425115031890660630.webp" width="480" height="600" loading="lazy" decoding="async" alt="The garden lit up in the evening" data-i18n-attr="alt:alt.w2">
+              <span class="reel__shade" aria-hidden="true"></span>
+              <span class="reel__platform"><i data-lucide="music-2"></i>TikTok</span>
+              <span class="reel__play" aria-hidden="true"><i data-lucide="play"></i></span>
+              <span class="sr-only" data-i18n="watch.play">Play video</span>
+            </button>
+          </li>
+          <li class="reel reveal" style="--d:140ms">
+            <button type="button" class="reel__btn" data-reel="assets/video/social/tt-7667326507945151766.mp4">
+              <img src="assets/img/social/tt-7667326507945151766.webp" width="480" height="600" loading="lazy" decoding="async" alt="House of Artemis rental studios" data-i18n-attr="alt:alt.w3">
+              <span class="reel__shade" aria-hidden="true"></span>
+              <span class="reel__platform"><i data-lucide="music-2"></i>TikTok</span>
+              <span class="reel__play" aria-hidden="true"><i data-lucide="play"></i></span>
+              <span class="sr-only" data-i18n="watch.play">Play video</span>
+            </button>
+          </li>
+          <li class="reel reveal" style="--d:210ms">
+            <button type="button" class="reel__btn" data-reel="assets/video/social/ig-DYXWip1lee_.mp4">
+              <img src="assets/img/social/ig-DYXWip1lee_.webp" width="480" height="600" loading="lazy" decoding="async" alt="House of Artemis: rent, relax, be inspired" data-i18n-attr="alt:alt.w4">
+              <span class="reel__shade" aria-hidden="true"></span>
+              <span class="reel__platform"><i data-lucide="instagram"></i>Instagram</span>
+              <span class="reel__play" aria-hidden="true"><i data-lucide="play"></i></span>
+              <span class="sr-only" data-i18n="watch.play">Play video</span>
+            </button>
+          </li>
+          <li class="reel reveal" style="--d:280ms">
+            <button type="button" class="reel__btn" data-reel="assets/video/social/tt-7664163458740391190.mp4">
+              <img src="assets/img/social/tt-7664163458740391190.webp" width="480" height="600" loading="lazy" decoding="async" alt="A bright room with a view of the sea" data-i18n-attr="alt:alt.w5">
+              <span class="reel__shade" aria-hidden="true"></span>
+              <span class="reel__platform"><i data-lucide="music-2"></i>TikTok</span>
+              <span class="reel__play" aria-hidden="true"><i data-lucide="play"></i></span>
+              <span class="sr-only" data-i18n="watch.play">Play video</span>
+            </button>
+          </li>
+        </ul>
+      </div>
+    </section>
+
     <!-- ================= 7. REVIEWS (shown once real reviews are added) ================= -->
     <section class="section section--cream" id="reviews" aria-labelledby="reviews-title" hidden>
       <div class="container">
@@ -675,10 +729,7 @@
       <div class="footer__grid">
         <div>
           <a href="#top" class="brand" aria-label="House of Artemis">
-            <svg class="brand__mark" viewBox="0 0 48 48" fill="none" aria-hidden="true">
-              <circle cx="24" cy="24" r="22.5" stroke="currentColor" stroke-opacity=".5"/>
-              <circle cx="24" cy="24" r="12.5" fill="currentColor" mask="url(#crescent)"/>
-            </svg>
+            <img class="brand__mark" src="assets/brand/logo-192.png" width="192" height="192" alt="" decoding="async">
             <span class="brand__text">
               <span class="brand__name">House of Artemis</span>
               <span class="brand__tag" data-i18n="brand.tag">Garden Studios · Asprovalta</span>
@@ -718,6 +769,14 @@
   </nav>
 
   <!-- Lightbox -->
+  <!-- Video player for the Watch more section -->
+  <div class="reel-modal" id="reelModal" role="dialog" aria-modal="true" aria-label="Video" data-i18n-attr="aria-label:watch.dialog" aria-hidden="true">
+    <div class="reel-modal__box">
+      <button type="button" class="lb-btn reel-modal__close" id="reelClose" aria-label="Close video" data-i18n-attr="aria-label:watch.close"><i data-lucide="x"></i></button>
+      <div class="reel-modal__frame" id="reelFrame"></div>
+    </div>
+  </div>
+
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lbTitle" aria-hidden="true">
     <div class="lightbox__top">
       <p class="lightbox__title"><span id="lbTitle"></span><span class="lightbox__count" id="lbCount"></span></p>

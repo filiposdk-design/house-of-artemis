@@ -18,7 +18,7 @@ window.HOA_CONFIG = {
   reviewCount: null,               // e.g. 86
   hostNames: null,                 // e.g. 'Kyriaki & family' (replaces "The House of Artemis family")
   licence: null,                   // MHTE number, e.g. '0938K10000000000'
-  instagram: null,                 // full URL
+  instagram: 'https://www.instagram.com/houseofartemis2024/',
 
   tiktok: 'https://www.tiktok.com/@kyriakiantsou',
   mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Asprovalta%2C%20Greece',
