@@ -399,6 +399,25 @@ ul, ol { list-style: none; }
   display: inline-flex; align-items: center; gap: var(--s-2); box-shadow: var(--shadow-md);
 }
 .garden__badge i { width: 8px; height: 8px; border-radius: 50%; background: #E9D8B4; display: inline-block; animation: pulse 2.4s ease-in-out infinite; }
+.garden__sound {
+  position: absolute; left: var(--s-4); bottom: 32px; width: 48px; height: 48px; border-radius: 50%;
+  display: grid; place-items: center; background: rgba(22, 34, 46, .78); color: var(--moon-glow);
+  border: 1px solid rgba(243, 233, 210, .28); box-shadow: var(--shadow-md); cursor: pointer;
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  transition: background-color var(--t-fast), transform var(--t-fast);
+}
+.garden__sound:hover { background: var(--night); transform: scale(1.06); }
+.garden__sound:focus-visible { outline: 3px solid var(--moon-glow); outline-offset: 3px; }
+.garden__sound svg { width: 20px; height: 20px; grid-area: 1 / 1; }
+.garden__sound::after {
+  content: ""; position: absolute; inset: -1px; border-radius: 50%; border: 1px solid rgba(243, 233, 210, .55);
+  animation: sound-ring 2.6s ease-out infinite; pointer-events: none;
+}
+.garden__sound[aria-pressed="true"]::after { animation: none; opacity: 0; }
+.garden__sound[aria-pressed="false"] .garden__sound-on,
+.garden__sound[aria-pressed="true"] .garden__sound-off { display: none; }
+@keyframes sound-ring { 0% { transform: scale(1); opacity: .9; } 100% { transform: scale(1.5); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .garden__sound::after { animation: none; } }
 .garden__content { display: grid; gap: var(--s-5); }
 .points { display: grid; gap: var(--s-2); margin-top: var(--s-4); }
 .point {

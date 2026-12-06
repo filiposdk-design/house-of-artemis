@@ -200,6 +200,13 @@
                 <source src="assets/video/garden-loop.mp4" type="video/mp4">
               </video>
             </div>
+            <audio id="gardenMusic" src="assets/audio/garden-music.mp3?v=2" preload="none" loop></audio>
+            <button type="button" class="garden__sound" id="gardenSound" aria-pressed="false">
+              <i data-lucide="volume-x" class="garden__sound-off" aria-hidden="true"></i>
+              <i data-lucide="volume-2" class="garden__sound-on" aria-hidden="true"></i>
+              <span class="sr-only garden__sound-off" data-i18n="garden.soundOn">Play music</span>
+              <span class="sr-only garden__sound-on" data-i18n="garden.soundOff">Turn music off</span>
+            </button>
             <span class="garden__badge"><i></i><span data-i18n="garden.badge">Filmed in our garden</span></span>
           </div>
 

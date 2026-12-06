@@ -231,6 +231,72 @@
     }
   }
 
+  /* ---------------- Garden music (off until the visitor taps) ---------------- */
+  function initMusic() {
+    var audio = $('#gardenMusic');
+    var btn = $('#gardenSound');
+    if (!audio || !btn) return;
+    var TARGET = 0.6;
+    var wanted = false;   // the visitor turned music on
+    var inView = true;
+    var fadeId = 0;
+
+    function fadeTo(to, ms, done) {
+      var id = ++fadeId;
+      var from = audio.volume;
+      var start = performance.now();
+      (function frame(now) {
+        if (id !== fadeId) return;
+        var t = Math.min(1, (now - start) / ms);
+        audio.volume = Math.max(0, Math.min(1, from + (to - from) * t));
+        if (t < 1) requestAnimationFrame(frame);
+        else if (done) done();
+      })(start);
+    }
+
+    function start() {
+      audio.volume = 0;
+      var p = audio.play();
+      if (p && p.catch) p.catch(function () { wanted = false; sync(); });
+      fadeTo(TARGET, 1200);
+    }
+
+    function stop() {
+      fadeTo(0, 600, function () { audio.pause(); });
+    }
+
+    function sync() {
+      btn.setAttribute('aria-pressed', wanted ? 'true' : 'false');
+    }
+
+    btn.addEventListener('click', function () {
+      wanted = !wanted;
+      sync();
+      if (wanted) {
+        start();
+        var video = $('#garden video');
+        if (video && video.paused) { var v = video.play(); if (v && v.catch) v.catch(function () {}); }
+      } else {
+        stop();
+      }
+    });
+
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) {
+        inView = entries[0].isIntersecting;
+        if (!wanted) return;
+        if (inView && audio.paused) start();
+        else if (!inView && !audio.paused) stop();
+      }, { threshold: 0 }).observe($('#garden'));
+    }
+
+    document.addEventListener('visibilitychange', function () {
+      if (!wanted) return;
+      if (document.hidden) audio.pause();
+      else if (inView) start();
+    });
+  }
+
   /* ---------------- Studio galleries ---------------- */
   var IMG = 'assets/img/';
   var GALLERIES = {
@@ -555,6 +621,7 @@
     setLang(detectLang(), false);
     initReveal();
     initVideo();
+    initMusic();
     onScroll();
   }
 
