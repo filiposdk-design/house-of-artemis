@@ -18,6 +18,8 @@
 <body>
   <a class="skip-link" href="#main" data-i18n="a11y.skip">Skip to content</a>
 
+  <audio id="siteMusic" src="assets/audio/garden-music.mp3?v=2" preload="none" loop></audio>
+
   <!-- ================= NAVIGATION ================= -->
   <header class="nav" id="nav">
     <div class="container nav__inner">
@@ -36,6 +38,13 @@
       </nav>
 
       <div class="nav__right">
+        <button type="button" class="music-btn" data-music-toggle aria-pressed="false">
+          <i data-lucide="music" class="music-btn__off" aria-hidden="true"></i>
+          <span class="music-btn__bars music-btn__on" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          <span class="music-btn__label music-btn__off" data-i18n="music.label">Music</span>
+          <span class="sr-only music-btn__off" data-i18n="garden.soundOn">Play music</span>
+          <span class="sr-only music-btn__on" data-i18n="garden.soundOff">Turn music off</span>
+        </button>
         <div class="lang" role="group" aria-label="Language">
           <button type="button" data-lang="en" aria-pressed="true"><span>EN</span></button>
           <button type="button" data-lang="el" aria-pressed="false"><span>ΕΛ</span></button>
@@ -94,7 +103,6 @@
         <div class="seq__stage" data-stage="1" data-in="0" data-out="0.28">
           <div class="container">
             <div class="seq__inner">
-              <p class="eyebrow reveal" data-i18n="hero.eyebrow">Family-run garden studios · Asprovalta, Greece</p>
               <h1 class="display hero__title reveal" id="hero-title" style="--d:80ms" data-i18n="hero.title">Sea by day.<br><em>Olive garden by night.</em></h1>
               <p class="hero__sub reveal" style="--d:160ms" data-i18n="hero.sub"><span data-cfg="studioCount">6</span> hand-painted studios with kitchenettes and balconies, set in a garden of olive and fruit trees, <span data-cfg="beachWalk">8</span> minutes’ walk from the beach. Book direct with the family and pay less than on Booking.</p>
               <div class="hero__actions reveal" style="--d:240ms">
@@ -190,8 +198,7 @@
                 <source src="assets/video/garden-loop.mp4" type="video/mp4">
               </video>
             </div>
-            <audio id="gardenMusic" src="assets/audio/garden-music.mp3?v=2" preload="none" loop></audio>
-            <button type="button" class="garden__sound" id="gardenSound" aria-pressed="false">
+            <button type="button" class="garden__sound" id="gardenSound" data-music-toggle aria-pressed="false">
               <i data-lucide="volume-x" class="garden__sound-off" aria-hidden="true"></i>
               <i data-lucide="volume-2" class="garden__sound-on" aria-hidden="true"></i>
               <span class="sr-only garden__sound-off" data-i18n="garden.soundOn">Play music</span>

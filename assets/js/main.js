@@ -231,14 +231,14 @@
     }
   }
 
-  /* ---------------- Garden music (off until the visitor taps) ---------------- */
+  /* ---------------- Site music (off until the visitor taps; then follows them down the page) ---------------- */
   function initMusic() {
-    var audio = $('#gardenMusic');
-    var btn = $('#gardenSound');
-    if (!audio || !btn) return;
-    var TARGET = 0.6;
+    var audio = $('#siteMusic');
+    var btns = $$('[data-music-toggle]');
+    if (!audio || !btns.length) return;
+    var TARGET = 0.5;
     var wanted = false;   // the visitor turned music on
-    var inView = true;
+    var held = false;     // paused while a reel plays
     var fadeId = 0;
 
     function fadeTo(to, ms, done) {
@@ -266,36 +266,34 @@
     }
 
     function sync() {
-      btn.setAttribute('aria-pressed', wanted ? 'true' : 'false');
+      btns.forEach(function (b) { b.setAttribute('aria-pressed', wanted ? 'true' : 'false'); });
     }
 
-    btn.addEventListener('click', function () {
-      wanted = !wanted;
-      sync();
-      if (wanted) {
-        start();
-        var video = $('#garden video');
-        if (video && video.paused) { var v = video.play(); if (v && v.catch) v.catch(function () {}); }
-      } else {
-        stop();
-      }
+    btns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        wanted = !wanted;
+        sync();
+        if (wanted) {
+          start();
+          var video = $('#garden video');
+          if (video && video.paused) { var v = video.play(); if (v && v.catch) v.catch(function () {}); }
+        } else {
+          stop();
+        }
+      });
     });
-
-    if ('IntersectionObserver' in window) {
-      new IntersectionObserver(function (entries) {
-        inView = entries[0].isIntersecting;
-        if (!wanted) return;
-        if (inView && audio.paused) start();
-        else if (!inView && !audio.paused) stop();
-      }, { threshold: 0 }).observe($('#garden'));
-    }
 
     document.addEventListener('visibilitychange', function () {
-      if (!wanted) return;
+      if (!wanted || held) return;
       if (document.hidden) audio.pause();
-      else if (inView) start();
+      else start();
     });
+
+    // reels have their own sound: step aside while one plays, come back after
+    music.hold = function () { held = true; if (wanted) stop(); };
+    music.release = function () { held = false; if (wanted) start(); };
   }
+  var music = { hold: function () {}, release: function () {} };
 
   /* ---------------- Studio galleries ---------------- */
   var IMG = 'assets/img/';
@@ -406,8 +404,7 @@
     var src = btn.getAttribute('data-reel');
     var img = $('img', btn);
     reelTrigger = btn;
-    var music = $('#gardenMusic');
-    if (music && !music.paused) $('#gardenSound').click();
+    music.hold();
     var video = document.createElement('video');
     video.src = src;
     if (img) { video.poster = img.currentSrc || img.src; video.setAttribute('aria-label', img.alt); }
@@ -434,6 +431,7 @@
     reelFrame.innerHTML = '';
     if (reelTrigger) reelTrigger.focus();
     reelTrigger = null;
+    music.release();
   }
 
   function initReels() {
